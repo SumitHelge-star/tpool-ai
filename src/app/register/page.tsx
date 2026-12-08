@@ -118,7 +118,7 @@ export default function Register() {
                       onChange={() => setUserType("PASSENGER")}
                       className="accent-primary h-4 w-4"
                     />
-                    <span>Passenger / Student</span>
+                    <span>Passenger / Commuter</span>
                   </div>
                   <ul className="text-xs text-muted-foreground mt-2 space-y-1 pl-5 list-disc">
                     <li>Search for available rides</li>
@@ -176,7 +176,7 @@ export default function Register() {
               <Input 
                 id="email" 
                 type="email" 
-                placeholder="you@college.edu" 
+                placeholder="you@example.com" 
                 required 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -210,7 +210,7 @@ export default function Register() {
                   <Input
                     id="emergencyContactName"
                     type="text"
-                    placeholder="Parent / Guardian / Friend Name"
+                    placeholder="Family Member / Friend Name"
                     value={emergencyContactName}
                     onChange={(e) => setEmergencyContactName(e.target.value)}
                   />

@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { formatDocumentTypeLabel } from "@/lib/utils";
 import { 
   Users, 
   Car, 
@@ -79,7 +80,7 @@ export default async function AdminDashboard() {
     { title: "Total Rides", value: totalRides, icon: MapPin, href: "/admin/rides", sub: "Published routes" },
     { title: "Total Bookings", value: totalBookings, icon: BookmarkCheck, href: "/admin/bookings", sub: "Reservations" },
     { title: "Pending Verifications", value: pendingVerifications, icon: Clock, href: "/admin/verification?status=PENDING", highlight: pendingVerifications > 0 },
-    { title: "Verified Students", value: verifiedStudents, icon: CheckCircle2, href: "/admin/verification?documentType=STUDENT_ID", sub: "Student ID approved" },
+    { title: "Verified Commuters", value: verifiedStudents, icon: CheckCircle2, href: "/admin/verification?documentType=STUDENT_ID", sub: "Identity ID approved" },
     { title: "Verified Drivers", value: verifiedDrivers, icon: ShieldCheck, href: "/admin/verification?documentType=DRIVING_LICENCE", sub: "License approved" },
     { title: "Suspended Users", value: suspendedUsers, icon: UserX, href: "/admin/users?status=SUSPENDED", sub: "Blocked accounts" },
     { title: "Pending Reports", value: pendingReports, icon: AlertTriangle, href: "/admin/reports", highlight: pendingReports > 0 },
@@ -138,7 +139,7 @@ export default async function AdminDashboard() {
                   <div key={v.id} className="flex items-center justify-between p-3 rounded-lg border bg-card text-sm">
                     <div>
                       <span className="font-medium block">{v.user.name}</span>
-                      <span className="text-xs text-muted-foreground">{v.documentType.replace('_', ' ')}</span>
+                      <span className="text-xs text-muted-foreground">{formatDocumentTypeLabel(v.documentType)}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Badge variant={v.status === "APPROVED" ? "default" : v.status === "PENDING" ? "outline" : "secondary"}>

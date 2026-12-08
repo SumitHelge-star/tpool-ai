@@ -147,7 +147,7 @@ export default function CreateRide() {
         <CardHeader className="pb-4 border-b">
           <CardTitle className="text-2xl font-bold tracking-tight">Publish a Ride</CardTitle>
           <CardDescription>
-            Offer a seat to other students travelling your route.
+            Offer a seat to other commuters travelling your route.
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-6">
@@ -182,7 +182,7 @@ export default function CreateRide() {
                 <Label htmlFor="origin">Origin (Starting Location)</Label>
                 <LocationInput
                   id="origin"
-                  placeholder="e.g. IIIT Pune, Talegaon"
+                  placeholder="e.g. Chhatrapati Chowk, Talegaon"
                   required
                   value={formData.origin}
                   onChange={handleOriginChange}

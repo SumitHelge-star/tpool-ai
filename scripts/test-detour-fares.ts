@@ -17,10 +17,10 @@ async function runDetourFareTests() {
     }
   }
 
-  // 1. Setup test driver and ride: Zudio Talegaon -> IIIT Pune
+  // 1. Setup test driver and ride: Zudio Talegaon -> Talegaon MIDC
   // Coordinates:
   // Zudio Talegaon: 18.7295, 73.6762
-  // IIIT Pune (Near Varale / Talegaon MIDC): 18.7523, 73.6542
+  // Talegaon MIDC (Near Varale): 18.7523, 73.6542
   const driver = await prisma.user.upsert({
     where: { email: "testdriver_detour@tpool.local" },
     update: {},
@@ -86,7 +86,7 @@ async function runDetourFareTests() {
       origin: "Zudio Talegaon",
       originLat: 18.7295,
       originLon: 73.6762,
-      destination: "IIIT Pune",
+      destination: "Talegaon MIDC",
       destLat: 18.7523,
       destLon: 73.6542,
       departure: departureDate,
@@ -98,7 +98,7 @@ async function runDetourFareTests() {
     },
   });
 
-  console.log(`Created test ride ${testRide.id} (Zudio -> IIIT Pune)`);
+  console.log(`Created test ride ${testRide.id} (Zudio -> Talegaon MIDC)`);
 
   // --- TEST 1: Baseline Route Identification & Preservation ---
   console.log("\n--- TEST 1: Baseline Route Identification & Preservation ---");
@@ -111,21 +111,21 @@ async function runDetourFareTests() {
   const initialBaseGeometry = rideWithBase?.baseRouteGeometry;
   const initialBaseDistance = rideWithBase?.baseDistance;
 
-  // --- TEST 2: On-Route Passenger (Station Corridor -> IIIT Pune) ---
+  // --- TEST 2: On-Route Passenger (Station Corridor -> Talegaon MIDC) ---
   console.log("\n--- TEST 2: On-Route Passenger ---");
   const basePoints: [number, number][] = JSON.parse(rideWithBase!.baseRouteGeometry!);
-  // Point along the corridor (Talegaon Station Road) and end destination point (IIIT Pune)
+  // Point along the corridor (Talegaon Station Road) and end destination point (Talegaon MIDC)
   const stationLat = basePoints[30][0];
   const stationLon = basePoints[30][1];
-  const iiitLat = basePoints[basePoints.length - 1][0];
-  const iiitLon = basePoints[basePoints.length - 1][1];
+  const destMidcLat = basePoints[basePoints.length - 1][0];
+  const destMidcLon = basePoints[basePoints.length - 1][1];
 
   const elig1 = await checkPassengerEligibility({
     rideId: testRide.id,
     passengerOrigin: "Talegaon Station Corridor",
-    passengerDestination: "IIIT Pune Gate",
+    passengerDestination: "Talegaon MIDC Gate",
     passengerOriginCoords: { lat: stationLat, lon: stationLon },
-    passengerDestinationCoords: { lat: iiitLat, lon: iiitLon },
+    passengerDestinationCoords: { lat: destMidcLat, lon: destMidcLon },
   });
 
   assert(elig1.eligible, "On-route passenger is eligible");
@@ -143,9 +143,9 @@ async function runDetourFareTests() {
       pickupLocation: "Talegaon Station",
       pickupLat: stationLat,
       pickupLon: stationLon,
-      dropLocation: "IIIT Pune",
-      dropLat: iiitLat,
-      dropLon: iiitLon,
+      dropLocation: "Talegaon MIDC",
+      dropLat: destMidcLat,
+      dropLon: destMidcLon,
       fare: elig1.fare || 0,
       mainFare: elig1.mainFare || 0,
       detourFare: 0,
@@ -160,7 +160,7 @@ async function runDetourFareTests() {
   assert(updatedB1?.detourDistance === 0, `Confirmed on-route booking has detourDistance = 0m`);
   const b1FareAfterP1 = updatedB1?.fare || 0;
 
-  // --- TEST 3: Off-Route Pickup (e.g., Real Dream Home -> IIIT Pune) ---
+  // --- TEST 3: Off-Route Pickup (e.g., Real Dream Home -> Talegaon MIDC) ---
   console.log("\n--- TEST 3: Off-Route Pickup ---");
   // Real Dream Home is off-route (~18.7210, 73.6820)
   const rdhLat = 18.7210;
@@ -169,9 +169,9 @@ async function runDetourFareTests() {
   const elig2 = await checkPassengerEligibility({
     rideId: testRide.id,
     passengerOrigin: "Real Dream Home",
-    passengerDestination: "IIIT Pune",
+    passengerDestination: "Talegaon MIDC",
     passengerOriginCoords: { lat: rdhLat, lon: rdhLon },
-    passengerDestinationCoords: { lat: iiitLat, lon: iiitLon },
+    passengerDestinationCoords: { lat: destMidcLat, lon: destMidcLon },
   });
 
   assert(elig2.eligible, "Off-route pickup passenger within 2.0km limit is eligible");
@@ -188,9 +188,9 @@ async function runDetourFareTests() {
       pickupLocation: "Real Dream Home",
       pickupLat: rdhLat,
       pickupLon: rdhLon,
-      dropLocation: "IIIT Pune",
-      dropLat: iiitLat,
-      dropLon: iiitLon,
+      dropLocation: "Talegaon MIDC",
+      dropLat: destMidcLat,
+      dropLon: destMidcLon,
       fare: elig2.fare || 0,
       mainFare: elig2.mainFare || 0,
       detourFare: elig2.detourFare || 0,

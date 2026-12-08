@@ -75,12 +75,12 @@ export default async function AdminAnalyticsPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground">Student Verification Rate</CardTitle>
+            <CardTitle className="text-xs font-semibold text-muted-foreground">Commuter Verification Rate</CardTitle>
             <ShieldCheck className="h-4 w-4 text-indigo-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{studentVerificationRate}%</div>
-            <p className="text-[11px] text-muted-foreground mt-1">{verifiedStudents} verified students</p>
+            <p className="text-[11px] text-muted-foreground mt-1">{verifiedStudents} verified commuters</p>
           </CardContent>
         </Card>
 

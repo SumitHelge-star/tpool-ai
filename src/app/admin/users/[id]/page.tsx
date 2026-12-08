@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { UserActions } from "./UserActions";
+import { formatDocumentTypeLabel } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -48,7 +49,7 @@ export default async function AdminUserDetailPage({ params }: { params: { id: st
               <span className="font-medium">{new Date(user.createdAt).toLocaleDateString()}</span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-xs">Student Verification</span>
+              <span className="text-muted-foreground block text-xs">Identity Verification</span>
               <Badge variant={user.studentVerificationStatus === "APPROVED" ? "default" : "outline"} className="mt-1">
                 {user.studentVerificationStatus}
               </Badge>
@@ -81,7 +82,7 @@ export default async function AdminUserDetailPage({ params }: { params: { id: st
               {user.verifications.map((v) => (
                 <div key={v.id} className="flex justify-between items-center p-3 border rounded-lg text-sm">
                   <div>
-                    <span className="font-medium">{v.documentType.replace('_', ' ')}</span>
+                    <span className="font-medium">{formatDocumentTypeLabel(v.documentType)}</span>
                     <span className="text-xs text-muted-foreground block">Submitted: {new Date(v.submittedAt).toLocaleDateString()}</span>
                   </div>
                   <div className="flex items-center gap-3">

@@ -66,25 +66,25 @@ export default async function UserVerificationPortal() {
       <div className="border-b pb-4">
         <h1 className="text-3xl font-bold tracking-tight">Identity &amp; Eligibility Verification</h1>
         <p className="text-muted-foreground mt-1">
-          Verify your student status and driving credentials to earn trust badges on Tpool.
+          Verify your identity document and driving credentials to earn trust badges on Tpool.
         </p>
       </div>
 
       <div className={`grid grid-cols-1 ${showStudentSection && showDriverSection ? 'md:grid-cols-2' : ''} gap-6`}>
         
-        {/* Student Verification Box */}
+        {/* Commuter Identity Verification Box */}
         {showStudentSection && (
           <Card className="flex flex-col justify-between">
             <CardHeader>
               <div className="flex justify-between items-start">
                 <div>
-                  <CardTitle className="text-lg">Student Identity Verification</CardTitle>
+                  <CardTitle className="text-lg">Commuter Identity Verification</CardTitle>
                   <CardDescription className="mt-1">
-                    Upload your College / University Student ID card to earn the <span className="font-semibold text-foreground">Verified Student</span> badge.
+                    Upload a valid Government ID / Identity Document to earn the <span className="font-semibold text-foreground">Verified Commuter</span> badge.
                   </CardDescription>
                 </div>
                 <Badge variant={user.studentVerificationStatus === "APPROVED" ? "default" : "outline"}>
-                  {user.studentVerificationStatus === "APPROVED" ? "Verified Student" : user.studentVerificationStatus}
+                  {user.studentVerificationStatus === "APPROVED" ? "Verified Commuter" : user.studentVerificationStatus}
                 </Badge>
               </div>
             </CardHeader>
@@ -99,7 +99,7 @@ export default async function UserVerificationPortal() {
               <VerificationUploadForm
                 documentType="STUDENT_ID"
                 currentStatus={user.studentVerificationStatus}
-                label="Student ID Card (JPG, PNG, or PDF)"
+                label="Government ID / Identity Document (JPG, PNG, or PDF)"
               />
             </CardContent>
           </Card>

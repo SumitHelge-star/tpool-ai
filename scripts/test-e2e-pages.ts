@@ -82,7 +82,7 @@ async function runE2EHtmlTests() {
   const activeRide = await prisma.ride.create({
     data: {
       driverId: driver.id,
-      origin: "Main Campus Station",
+      origin: "Central Station",
       destination: "Metro Interchange",
       departure: new Date(Date.now() + 3600000),
       seats: 3,

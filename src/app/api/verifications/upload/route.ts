@@ -5,8 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { promises as fs } from "fs";
 import path from "path";
 import { VerificationDocumentType } from "@prisma/client";
+import { getVerificationUploadDir } from "@/lib/verificationStorage";
 
-const UPLOAD_DIR = path.join(process.cwd(), "uploads", "verifications");
+const UPLOAD_DIR = getVerificationUploadDir();
 
 export async function POST(req: Request) {
   try {
@@ -30,7 +31,12 @@ export async function POST(req: Request) {
 
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
-    const documentType = formData.get("documentType") as VerificationDocumentType | null;
+    const rawDocumentType = formData.get("documentType") as string | null;
+    const normalizedDocumentType =
+      rawDocumentType === "GOVERNMENT_ID" || rawDocumentType === "IDENTITY_DOCUMENT"
+        ? "STUDENT_ID"
+        : rawDocumentType;
+    const documentType = normalizedDocumentType as VerificationDocumentType | null;
 
     if (!file || !documentType) {
       return NextResponse.json({ message: "File and documentType are required" }, { status: 400 });
@@ -43,7 +49,7 @@ export async function POST(req: Request) {
 
     // Role-based document type enforcement
     if (dbUser.userType === "PASSENGER" && documentType !== "STUDENT_ID") {
-      return NextResponse.json({ message: "Passenger accounts can only submit Student ID Card verification." }, { status: 400 });
+      return NextResponse.json({ message: "Passenger accounts can only submit Government ID / Identity Document verification." }, { status: 400 });
     }
 
     if (dbUser.userType === "DRIVER" && documentType === "STUDENT_ID") {

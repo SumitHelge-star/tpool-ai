@@ -87,7 +87,7 @@ export default async function AdminUsersPage({
                   <th className="p-3">User</th>
                   <th className="p-3">Role</th>
                   <th className="p-3">Status</th>
-                  <th className="p-3">Student Status</th>
+                  <th className="p-3">Identity Status</th>
                   <th className="p-3">Driver Status</th>
                   <th className="p-3">Activity</th>
                   <th className="p-3 text-right">Actions</th>

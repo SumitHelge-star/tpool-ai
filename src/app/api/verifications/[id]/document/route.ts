@@ -4,8 +4,9 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { promises as fs } from "fs";
 import path from "path";
+import { getVerificationUploadDir } from "@/lib/verificationStorage";
 
-const UPLOAD_DIR = path.join(process.cwd(), "uploads", "verifications");
+const UPLOAD_DIR = getVerificationUploadDir();
 
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   try {

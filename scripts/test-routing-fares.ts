@@ -23,7 +23,7 @@ async function runTests() {
   const driverOrigin = { lat: 18.5284, lon: 73.8739, name: "Pune Station" };
   const driverDestination = { lat: 18.5913, lon: 73.7389, name: "Hinjewadi Phase 1" };
 
-  // Case 1A: Passenger along corridor and forward direction (Shivajinagar/University -> Pashan/Bavdhan bypass)
+  // Case 1A: Passenger along corridor and forward direction (Shivajinagar -> Pashan/Bavdhan bypass)
   const pass1 = await checkPassengerEligibility({
     passengerOrigin: "Shivajinagar Gate",
     passengerDestination: "Bavdhan Bypass",

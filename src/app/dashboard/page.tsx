@@ -98,7 +98,7 @@ export default async function Dashboard() {
             {isDriverRole && !isPassengerRole ? "Driver Dashboard" : isPassengerRole && !isDriverRole ? "Passenger Dashboard" : "Dashboard"}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Welcome back, <span className="font-semibold text-foreground">{user?.name}</span> ({userType === "DRIVER" ? "Driver Account" : userType === "PASSENGER" ? "Passenger / Student Account" : "Driver & Passenger Account"}).
+            Welcome back, <span className="font-semibold text-foreground">{user?.name}</span> ({userType === "DRIVER" ? "Driver Account" : userType === "PASSENGER" ? "Passenger / Commuter Account" : "Driver & Passenger Account"}).
           </p>
         </div>
         {isDriverRole && (

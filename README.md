@@ -1,6 +1,6 @@
 # Tpool
 
-Tpool is a college-focused ride/car-pooling platform. A person travelling somewhere can publish a ride when they have an available seat, and another person travelling on the same or similar route can discover that ride and book/request a seat. It is designed to be realistic, focused, and simple for college use.
+Tpool is a community and daily commuter ride/car-pooling platform. A person travelling somewhere can publish a ride when they have an available seat, and another person travelling on the same or similar route can discover that ride and book/request a seat. It is designed to be realistic, focused, and simple for everyday community commuting.
 
 ## Important Architecture
 
@@ -284,7 +284,7 @@ Created an extensible, verified local registry of real geographic places across 
   - `More Supermarket, Jijamata Chowk` (`18.7342, 73.6780`).
 - **Hospitals & Healthcare**:
   - `Harneshwar Multispeciality Hospital` (`18.7336, 73.6647`) — Talegaon Station Road.
-  - `MIMER Medical College & Dr. B.S.T.R. Hospital` (`18.7352, 73.6751`).
+  - `Bhausaheb Sardesai Rural Hospital` (`18.7352, 73.6751`).
   - `Pawana Hospital, Somatane Phata` (`18.7115, 73.6742`).
   - `Samartha Multispeciality Hospital` (`18.7277, 73.6792`).
   - `Unique Multispeciality Hospital`, `Atharva Hospital`, `Sevadham Hospital`.
@@ -303,13 +303,13 @@ Created an extensible, verified local registry of real geographic places across 
   - `Somatane Phata Junction` (`18.7110, 73.6745`).
   - `Talegaon Toll Plaza (Pune-Mumbai Expressway)` (`18.7085, 73.6880`).
   - `Wadgaon Phata` (`18.7450, 73.6450`).
-- **Education Institutions**:
-  - `IIIT Pune (Indian Institute of Information Technology)` (`18.7659, 73.6848`) — Survey No. 25, Near Bopkhel / MIDC.
-  - `D.Y. Patil College of Engineering (Ambi)` (`18.7485, 73.6920`).
-  - `NMIET - Nutan Maharashtra Institute of Engineering & Technology` (`18.7325, 73.6610`).
-  - `NCER - Nutan College of Engineering and Research` (`18.7330, 73.6605`).
-  - `Tolani Maritime Institute (TMI), Induri` (`18.7635, 73.7140`).
-  - `Indira College of Pharmacy`, `Mount St. Ann High School`.
+- **Workplaces, Industrial Parks & Civic Hubs**:
+  - `Talegaon MIDC Phase 2 (Bhegade Vasti / NH48)` (`18.7659, 73.6848`) — Near NH48, Bhegade Vasti.
+  - `Ambi Industrial Corridor & Tech Park` (`18.7485, 73.6920`).
+  - `Vishnupuri Civic & Residential Hub` (`18.7325, 73.6610`).
+  - `MIDC Talegaon Industrial Area (Phase 1)` (`18.7580, 73.6940`).
+  - `Induri Industrial & Chakan Road Junction` (`18.7635, 73.7140`).
+  - `Chhatrapati Chowk, Talegaon`, `Talegaon Municipal Council Office`, `Varale Main Chowk`.
 - **Landmarks, Temples & Banking**:
   - `Harneshwar Shiv Mandir` (`18.7375, 73.6646`).
   - `Birla Ganpati Temple, Somatane` (`18.7110, 73.6780`).
@@ -382,8 +382,8 @@ Run automated suite: `npx tsx scripts/test-location-search.ts`
   - `"harne"` matches `Harneshwar Hospital` — **PASS**.
   - `"dream home"` matches `Real Dream Home` — **PASS**.
   - `"station"` matches `Talegaon Railway Station` — **PASS**.
-  - `"iiit"` matches `IIIT Pune` — **PASS**.
-  - `"dy patil"` matches `D.Y. Patil College of Engineering (Ambi)` — **PASS**.
+  - `"midc"` matches `MIDC Talegaon` — **PASS**.
+  - `"ambi"` matches `Ambi Industrial Corridor & Tech Park` — **PASS**.
 - **3. Regional & Out-of-Town Destinations**:
   - `"Pune Station"` returns `Pune Railway Station` @ `[18.5284, 73.8739]` — **PASS**.
   - `"Lonavala"` returns `Lonavala Railway Station` @ `[18.7504, 73.4069]` — **PASS**.
@@ -410,7 +410,7 @@ Run automated suite: `npx tsx scripts/test-location-search.ts`
 Prior to this fix, detour fare calculation and multi-stop rerouting suffered from three critical issues:
 1. **Multi-Stop Intermediate Leg Absorption (Price Jumps)**:
    - In `recalculateRideRouteAndFares`, when multiple passengers booked a ride, a passenger's segment distance was calculated by summing all intermediate route legs between their pickup index and drop index.
-   - Consequently, if a driver made a 3.8 km detour for Passenger B, Passenger A (traveling along the direct corridor from Talegaon Station to IIIT Pune) was forced to absorb Passenger B's detour distance, causing their fare to jump from ₹65.92 on the search card to ₹115.36 or higher on the dashboard.
+   - Consequently, if a driver made a 3.8 km detour for Passenger B, Passenger A (traveling along the direct corridor from Talegaon Station to Talegaon MIDC) was forced to absorb Passenger B's detour distance, causing their fare to jump from ₹65.92 on the search card to ₹115.36 or higher on the dashboard.
 2. **Loss of Baseline Reference Route**:
    - When a booking with detours was accepted, `ride.routeGeometry` and `ride.distance` were overwritten with the detoured polyline. When subsequent passengers booked or eligibility was checked, the detour was evaluated against an already-distorted polyline rather than the driver's true origin-to-destination corridor.
 3. **Double-Counting Shared Detours & Euclidean Detour Estimation**:
@@ -476,12 +476,12 @@ Run automated suite: `npx tsx scripts/test-detour-fares.ts`
 - **Test 1: Baseline Route Identification & Preservation**:
   - `baseRouteGeometry` and `baseDistance` (7207m) permanently saved on ride — **PASS**.
 - **Test 2: On-Route Passenger**:
-  - Passenger from Talegaon Station Corridor to IIIT Pune Gate on baseline route:
+  - Passenger from Talegaon Station Corridor to Talegaon MIDC Gate on baseline route:
   - Pickup detour: `0m`, Drop detour: `0m`, Detour fee: `₹0.00` — **PASS**.
   - Normal fare: `₹118.49` (5.75 km @ ₹20/km + 3% fee) — **PASS**.
   - Stored `detourFare` = `₹0.00`, `detourDistance` = `0m` — **PASS**.
 - **Test 3: Off-Route Pickup**:
-  - Passenger with pickup at Real Dream Home (1548m off-route) to IIIT Pune:
+  - Passenger with pickup at Real Dream Home (1548m off-route) to Talegaon MIDC:
   - Pickup detour: `1548m`, Detour fare: `₹30.96` — **PASS**.
   - Passenger 1 (on-route) detour fare remains `₹0.00` and normal fare remains stable at `₹118.49` with zero leakage — **PASS**.
 - **Test 4: Shared Detour Allocation (No Double-Counting)**:

@@ -44,9 +44,9 @@ async function runDynamicRecalculationTestSuite() {
     }
   }
 
-  // --- Real route corridor: IIIT Pune to Talegaon Railway Station ---
+  // --- Real route corridor: Talegaon MIDC Phase 2 to Talegaon Railway Station ---
   const routePoints: [number, number][] = [
-    [18.7460, 73.6660], // Start: IIIT Pune Campus
+    [18.7460, 73.6660], // Start: Talegaon MIDC Phase 2
     [18.7420, 73.6700], // intermediate
     [18.7380, 73.6750], // Chhatrapati Chowk
     [18.7350, 73.6790], // intermediate
@@ -140,7 +140,7 @@ async function runDynamicRecalculationTestSuite() {
     const testRide = await prisma.ride.create({
       data: {
         driverId: driver.id,
-        origin: "IIIT Pune Campus",
+        origin: "Talegaon MIDC Phase 2",
         originLat: routePoints[0][0],
         originLon: routePoints[0][1],
         destination: "Talegaon Railway Station",

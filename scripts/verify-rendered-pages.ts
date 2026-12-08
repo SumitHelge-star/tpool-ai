@@ -21,7 +21,7 @@ const pagesToCheck: PageCheck[] = [
   {
     url: "http://localhost:3000/register",
     name: "Register Page",
-    expectedKeywords: ["Create an account", "Full Name", "Passenger / Student"],
+    expectedKeywords: ["Create an account", "Full Name", "Passenger / Commuter"],
     expectedClasses: ["max-w-lg", "space-y-4", "border"],
   },
   {

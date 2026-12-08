@@ -57,7 +57,7 @@ export default function HomeHeroClient() {
       <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-left flex flex-col justify-between">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-            <span>🌱 Students • Shared Rides • Cleaner Tomorrow</span>
+            <span>🌱 Commuters • Shared Rides • Cleaner Tomorrow</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-foreground leading-[1.15]">

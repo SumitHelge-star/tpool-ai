@@ -136,7 +136,7 @@ async function runTestSuite() {
   const testRideActive = await prisma.ride.create({
     data: {
       driverId: driverUser.id,
-      origin: "Main Campus Station",
+      origin: "Central Station",
       originLat: 28.545,
       originLon: 77.192,
       destination: "Metro Interchange",
@@ -163,7 +163,7 @@ async function runTestSuite() {
       seats: 1,
       fare: 150,
       status: "CONFIRMED",
-      pickupLocation: "Campus Gate 2",
+      pickupLocation: "Station Gate 2",
       pickupLat: 28.547,
       pickupLon: 77.194,
       dropLocation: "Metro Gate 1",

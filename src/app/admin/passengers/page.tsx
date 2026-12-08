@@ -60,7 +60,7 @@ export default async function AdminPassengersPage({
               className="px-3 py-2 text-sm rounded-md border bg-background"
             >
               <option value="">All Verification Statuses</option>
-              <option value="APPROVED">Verified Student</option>
+              <option value="APPROVED">Verified Commuter</option>
               <option value="PENDING">Pending Approval</option>
               <option value="REJECTED">Rejected</option>
               <option value="NOT_SUBMITTED">Not Submitted</option>
@@ -79,7 +79,7 @@ export default async function AdminPassengersPage({
               <thead>
                 <tr className="border-b bg-muted/50 text-muted-foreground text-xs uppercase tracking-wider">
                   <th className="p-3">Passenger</th>
-                  <th className="p-3">Student Verification</th>
+                  <th className="p-3">Identity Verification</th>
                   <th className="p-3">Bookings Count</th>
                   <th className="p-3 text-right">Actions</th>
                 </tr>
@@ -100,7 +100,7 @@ export default async function AdminPassengersPage({
                       </td>
                       <td className="p-3">
                         <Badge variant={p.studentVerificationStatus === "APPROVED" ? "default" : "outline"}>
-                          {p.studentVerificationStatus === "APPROVED" ? "Verified Student" : p.studentVerificationStatus}
+                          {p.studentVerificationStatus === "APPROVED" ? "Verified Commuter" : p.studentVerificationStatus}
                         </Badge>
                       </td>
                       <td className="p-3 font-medium">{p._count.bookings}</td>

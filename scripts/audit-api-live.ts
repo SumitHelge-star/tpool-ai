@@ -415,7 +415,7 @@ async function runAudit() {
     data: {
       driverId: dave.id,
       origin: "Talegaon Dabhade, Pune",
-      destination: "IIIT Pune, Pune",
+      destination: "Talegaon MIDC Phase 2, Talegaon",
       departure: new Date(Date.now() + 3 * 3600 * 1000),
       seats: 3,
       price: 60.0,

@@ -3,7 +3,7 @@ export interface LocalLandmark {
   name: string;
   lat: number;
   lon: number;
-  category: "shopping" | "hospital" | "residential" | "transport" | "education" | "landmark";
+  category: "shopping" | "hospital" | "residential" | "transport" | "workplace" | "landmark";
   subtitle: string;
   aliases: string[];
 }
@@ -108,13 +108,13 @@ export const TALEGAON_LANDMARKS: LocalLandmark[] = [
   },
   {
     id: "hosp-mimer-rural-hospital",
-    name: "MIMER Medical College & Bhausaheb Sardesai Rural Hospital",
+    name: "Bhausaheb Sardesai Rural Hospital",
     lat: 18.7352,
     lon: 73.6751,
     category: "hospital",
-    subtitle: "MIMER Campus, Station Road, Talegaon Dabhade",
+    subtitle: "Station Road, Talegaon Dabhade",
     aliases: [
-      "mimer hospital", "mimer", "mimer medical college", "bhausaheb sardesai hospital",
+      "mimer hospital", "mimer", "bhausaheb sardesai hospital",
       "talegaon rural hospital", "general hospital", "rural hospital", "garware blood bank"
     ],
   },
@@ -387,110 +387,105 @@ export const TALEGAON_LANDMARKS: LocalLandmark[] = [
   },
 
   // ==========================================
-  // 5. EDUCATION & INSTITUTIONS
+  // 5. WORKPLACES, INDUSTRIAL PARKS & CIVIC HUBS
   // ==========================================
   {
-    id: "lmk-godavari-boys-hostel",
-    name: "Godavari Boys Hostel",
+    id: "lmk-tukaram-nagar-plaza",
+    name: "Tukaram Nagar Commercial Hub",
     lat: 18.715920620049204,
     lon: 73.66975003915614,
     category: "landmark",
-    subtitle: "Talegaon Dabhade",
+    subtitle: "Tukaram Nagar, Talegaon Dabhade",
     aliases: [
-      "godavari boys hostel", "godavri boys hostel", "godavari", "godavri",
-      "godavari hostel", "godavri hostel", "godawari hostel", "godawari",
-      "boys hostel", "hostel", "iiit hostel", "iiit boys hostel"
+      "tukaram nagar hub", "tukaram nagar commercial", "tukaram plaza"
     ],
   },
   {
-    id: "edu-iiit-pune",
-    name: "IIIT Pune (Indian Institute of Information Technology)",
+    id: "work-midc-talegaon-nh48",
+    name: "Talegaon MIDC Phase 2 (Bhegade Vasti / NH48)",
     lat: 18.7659,
     lon: 73.6848,
-    category: "education",
-    subtitle: "Survey No. 25 & 27, Near NH48, Bhegade Vasti, Talegaon Dabhade",
+    category: "workplace",
+    subtitle: "Near NH48, Bhegade Vasti, Talegaon Dabhade",
     aliases: [
-      "iiit pune", "iiit", "indian institute of information technology",
-      "iiit talegaon", "iiit campus"
+      "midc phase 2", "bhegade vasti", "nh48 talegaon", "midc talegaon nh48"
     ],
   },
   {
-    id: "edu-dypatil-ambi",
-    name: "D.Y. Patil College of Engineering (Ambi)",
+    id: "work-ambi-midc",
+    name: "Ambi Industrial Corridor & Tech Park",
     lat: 18.7485,
     lon: 73.6920,
-    category: "education",
-    subtitle: "D.Y. Patil Technical Campus, Ambi, Talegaon Dabhade",
+    category: "workplace",
+    subtitle: "Ambi Road, Talegaon Dabhade",
     aliases: [
-      "dy patil", "dy patil ambi", "d y patil college", "dypatil talegaon",
-      "dy patil university ambi", "dypatil"
+      "ambi midc", "ambi industrial", "ambi tech park", "ambi talegaon"
     ],
   },
   {
-    id: "edu-nmiet-talegaon",
-    name: "Nutan Maharashtra Institute of Engineering & Technology (NMIET)",
+    id: "res-vishnupuri-hub",
+    name: "Vishnupuri Civic & Residential Hub",
     lat: 18.7325,
     lon: 73.6610,
-    category: "education",
-    subtitle: "Samarth Vidya Sankul, Vishnupuri, Talegaon Dabhade",
-    aliases: [
-      "nmiet", "nutan maharashtra", "nutan college", "nutan engineering",
-      "nutan maharashtra institute"
-    ],
-  },
-  {
-    id: "edu-ncer-talegaon",
-    name: "Nutan College of Engineering and Research (NCER)",
-    lat: 18.7330,
-    lon: 73.6605,
-    category: "education",
+    category: "residential",
     subtitle: "Vishnupuri, Talegaon Dabhade",
     aliases: [
-      "ncer", "nutan college of engineering", "nutan research"
+      "vishnupuri", "vishnupuri chowk", "vishnupuri talegaon"
     ],
   },
   {
-    id: "edu-tolani-tmi",
-    name: "Tolani Maritime Institute (TMI)",
+    id: "work-midc-talegaon-phase1",
+    name: "MIDC Talegaon Industrial Area (Phase 1)",
+    lat: 18.7580,
+    lon: 73.6940,
+    category: "workplace",
+    subtitle: "Talegaon-Chakan Road, MIDC, Talegaon Dabhade",
+    aliases: [
+      "midc", "talegaon midc", "midc phase 1", "industrial area"
+    ],
+  },
+  {
+    id: "work-induri-junction",
+    name: "Induri Industrial & Chakan Road Junction",
     lat: 18.7635,
     lon: 73.7140,
-    category: "education",
+    category: "workplace",
     subtitle: "Talegaon-Chakan Road, Induri, Talegaon Dabhade",
     aliases: [
-      "tolani", "tolani maritime", "tmi", "tolani maritime institute", "marine college"
+      "induri", "induri junction", "chakan road induri", "induri phata"
     ],
   },
   {
-    id: "edu-indira-pharmacy",
-    name: "Indira College of Pharmacy",
-    lat: 18.7310,
-    lon: 73.6630,
-    category: "education",
-    subtitle: "Vishnupuri, Talegaon Dabhade",
+    id: "lmk-chhatrapati-chowk",
+    name: "Chhatrapati Chowk, Talegaon",
+    lat: 18.7380,
+    lon: 73.6750,
+    category: "landmark",
+    subtitle: "Station Road Center, Talegaon Dabhade",
     aliases: [
-      "indira college of pharmacy", "indira pharmacy", "indira talegaon"
+      "chhatrapati chowk", "shivaji chowk", "talegaon chowk", "town center"
     ],
   },
   {
-    id: "edu-mount-st-ann",
-    name: "Mount St. Ann High School & Junior College",
+    id: "lmk-talegaon-municipal-council",
+    name: "Talegaon Municipal Council Office",
     lat: 18.7370,
     lon: 73.6640,
-    category: "education",
-    subtitle: "Mount St. Ann Road, Talegaon Dabhade",
+    category: "landmark",
+    subtitle: "Town Hall Road, Talegaon Dabhade",
     aliases: [
-      "mount st ann", "mount saint ann", "st ann school", "mount st ann high school"
+      "municipal council", "nagar parishad", "talegaon town hall"
     ],
   },
   {
-    id: "edu-krishnarao-bhegade",
-    name: "Krishnarao Bhegade English Medium School & College",
+    id: "lmk-varale-chowk",
+    name: "Varale Main Chowk",
     lat: 18.7355,
     lon: 73.6810,
-    category: "education",
-    subtitle: "Talegaon Dabhade",
+    category: "landmark",
+    subtitle: "Varale, Talegaon Dabhade",
     aliases: [
-      "krishnarao bhegade", "bhegade school", "bhegade college"
+      "varale", "varale chowk", "varale talegaon"
     ],
   },
 

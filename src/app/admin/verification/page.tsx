@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Prisma, VerificationDocumentType, VerificationStatus } from "@prisma/client";
+import { formatDocumentTypeLabel } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function AdminVerificationCenterPage({
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Verification Center</h1>
-        <p className="text-muted-foreground mt-1">Review student IDs and driver government documents to verify users.</p>
+        <p className="text-muted-foreground mt-1">Review commuter identity documents and driver credentials to verify users.</p>
       </div>
 
       <Card>
@@ -71,7 +72,7 @@ export default async function AdminVerificationCenterPage({
               className="px-3 py-2 text-sm rounded-md border bg-background"
             >
               <option value="">All Document Types</option>
-              <option value="STUDENT_ID">Student ID Card</option>
+              <option value="STUDENT_ID">Government ID / Identity Document</option>
               <option value="DRIVING_LICENCE">Driving Licence</option>
               <option value="VEHICLE_RC">Vehicle RC</option>
             </select>
@@ -111,7 +112,7 @@ export default async function AdminVerificationCenterPage({
                         <div className="text-xs text-muted-foreground">{v.user.email}</div>
                       </td>
                       <td className="p-3 font-medium">
-                        {v.documentType.replace('_', ' ')}
+                        {formatDocumentTypeLabel(v.documentType)}
                       </td>
                       <td className="p-3 text-xs text-muted-foreground">
                         {new Date(v.submittedAt).toLocaleDateString()}

@@ -18,7 +18,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Tpool",
-  description: "College ride-pooling platform",
+  description: "Community & daily commuter ride-pooling platform",
 };
 
 export default function RootLayout({

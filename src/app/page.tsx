@@ -17,7 +17,7 @@ export default async function Home() {
             </div>
             <h3 className="font-bold text-sm sm:text-base text-foreground">Verified Users</h3>
             <p className="text-xs text-muted-foreground">
-              A safe and trusted student community
+              A safe and trusted commuter community
             </p>
           </div>
 
@@ -28,7 +28,7 @@ export default async function Home() {
             </div>
             <h3 className="font-bold text-sm sm:text-base text-foreground">Save Money</h3>
             <p className="text-xs text-muted-foreground">
-              Split travel costs with peers
+              Split travel costs with fellow commuters
             </p>
           </div>
 

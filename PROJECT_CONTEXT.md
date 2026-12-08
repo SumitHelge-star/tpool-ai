@@ -2,12 +2,12 @@
 
 ## 1. Project Overview
 
-**TPool** is a full-stack, college-focused ride-sharing and carpooling web platform. It enables students, faculty, and campus commuters traveling on identical or overlapping transit corridors to discover available rides, offer empty vehicle seats, split travel expenses, coordinate via in-app chat, trigger emergency SOS safety alerts, and rate co-travelers after completed rides.
+**TPool** is a full-stack, community and daily commuter ride-sharing and carpooling web platform. It enables daily commuters and local travelers traveling on identical or overlapping transit corridors to discover available rides, offer empty vehicle seats, split travel expenses, coordinate via in-app chat, trigger emergency SOS safety alerts, and rate co-travelers after completed rides.
 
-- **Primary Goal**: Facilitate safe, affordable, and convenient carpooling for college commutes and regional travel (campus, railway/bus hubs, home towns).
-- **Target Audience**: College students, faculty, and verified campus commuters.
+- **Primary Goal**: Facilitate safe, affordable, and convenient carpooling for daily commutes and regional travel (local hubs, workplaces, railway/bus hubs, home towns).
+- **Target Audience**: Daily commuters, professionals, and verified community travelers.
 - **Key Value Proposition**: Lowers travel costs, simplifies proximity-based route matching, enforces role-gated safety controls, and provides post-ride community accountability.
-- **Role Separation**: Explicitly separates **DRIVER** responsibilities (publishing rides, starting/ending rides, managing passenger bookings, rating passengers), **PASSENGER** responsibilities (searching rides, reserving seats, configuring safety contacts, uploading student ID verification, triggering SOS alerts, rating drivers), and **ADMIN** responsibilities (managing users, reviewing & approving/rejecting driver and student verification documents with feedback, monitoring rides, inspecting booking disputes, resolving user reports, and monitoring real-time emergency SOS alerts).
+- **Role Separation**: Explicitly separates **DRIVER** responsibilities (publishing rides, starting/ending rides, managing passenger bookings, rating passengers), **PASSENGER** responsibilities (searching rides, reserving seats, configuring safety contacts, uploading government ID / identity document verification, triggering SOS alerts, rating drivers), and **ADMIN** responsibilities (managing users, reviewing & approving/rejecting driver and commuter verification documents with feedback, monitoring rides, inspecting booking disputes, resolving user reports, and monitoring real-time emergency SOS alerts).
 
 ---
 
@@ -85,14 +85,14 @@ tpool/
 ├── scripts/
 │   └── seed-admin.ts         # Script to seed or promote platform ADMIN accounts (`npm run db:seed`)
 ├── uploads/
-│   └── verifications/        # Private server-side storage for student & driver verification files
+│   └── verifications/        # Private server-side storage for commuter & driver verification files
 └── src/
     ├── app/                  # Next.js App Router pages and API handlers
     │   ├── admin/            # Admin Panel & Moderation Center (`/admin`)
     │   │   ├── analytics/    # Platform metrics & usage analytics
     │   │   ├── bookings/     # Booking oversight & administrative management
     │   │   ├── drivers/      # Driver roster, vehicle details, & license statuses
-    │   │   ├── passengers/   # Passenger roster & student verification statuses
+    │   │   ├── passengers/   # Passenger roster & commuter verification statuses
     │   │   ├── reports/      # Reported user & incident moderation panel
     │   │   ├── rides/        # Global ride monitoring & lifecycle controls
     │   │   ├── users/        # User directory & account status (suspend/activate)
@@ -179,7 +179,7 @@ The application defines three distinct operational user roles:
    - Searches available rides along transit corridors.
    - Requests seat bookings (`PENDING` status) with passenger gender preference.
    - Configures private emergency safety contacts.
-   - Submits College / University Student ID verification for `Verified Student` badge.
+   - Submits Government ID / Identity Document verification for `Verified Commuter` badge.
    - Triggers `🚨 SOS / Emergency` alerts during `ACTIVE` rides (dispatches email and SMS).
    - Rates the driver after ride completion.
 3. **`ADMIN`**:
@@ -201,9 +201,9 @@ The application defines three distinct operational user roles:
 - **Privacy Rule**: Emergency contact details are strictly private to the account owner and are **NEVER** exposed on public ride cards, to drivers, to passengers, or on public profiles. Public interfaces display only a non-sensitive indicator (`🛡️ Emergency contact configured`).
 - **Identity & Eligibility Verification System**:
   - Accessible via `/profile/verification` (and the `🛡️ Verification` link in Navbar for authenticated users).
-  - **Passenger Verification**: Uploads College / University Student ID card (`STUDENT_ID`).
+  - **Passenger Verification**: Uploads Government ID / Identity Document (`STUDENT_ID` internal enum).
   - **Driver Verification**: Uploads Driving Licence (`DRIVING_LICENCE`) and Vehicle Registration Certificate (`VEHICLE_RC`).
-  - **Dual-Role Verification (`BOTH`)**: Displays upload controls for both student ID and driver documentation.
+  - **Dual-Role Verification (`BOTH`)**: Displays upload controls for both commuter identity and driver documentation.
   - **Secure Document Processing**:
     - Handled via `POST /api/verifications/upload` with multipart form data.
     - Enforces allowed MIME types (`image/jpeg`, `image/png`, `application/pdf`) and max 10MB file size limit.
@@ -216,7 +216,7 @@ The application defines three distinct operational user roles:
     - Admins can `APPROVE`, `REJECT`, or request `REUPLOAD_REQUIRED` with a mandatory feedback note.
     - Admin feedback notes are displayed directly in the user's verification portal.
   - **Dynamic Trust Badges**:
-    - Users with approved credentials display badges (`✓ Verified Student`, `✓ Verified Driver`) across Search Results, Ride Detail Cards, Dashboard Bookings, and Profile pages.
+    - Users with approved credentials display badges (`✓ Verified Commuter`, `✓ Verified Driver`) across Search Results, Ride Detail Cards, Dashboard Bookings, and Profile pages.
 
 ---
 
@@ -374,7 +374,7 @@ The dashboard (`src/app/dashboard/page.tsx`) provides tailored role-specific man
   - `🛡️ Verification` link (leading to `/profile/verification` for users) or `Admin Panel` badge (leading to `/admin` for `ADMIN` role).
   - `Dashboard`, `Profile`, and `Logout` actions.
 - **Passenger Dashboard Section**:
-  - Welcome banner: `Welcome back, <Name> (Passenger / Student Account)`.
+  - Welcome banner: `Welcome back, <Name> (Passenger / Commuter Account)`.
   - Prominent "Find a Ride" search bar.
   - Upcoming & Active Bookings card list with real-time status badges (`CONFIRMED`, `PENDING`), driver name, and fare (`₹...`).
   - Past & Cancelled Bookings (with `★ Rate Driver →` prompts for completed rides).
@@ -438,7 +438,7 @@ SMS_PROVIDER_FROM="+1234567890"
 | `GET` | `/api/ratings` | Yes | Participant | Fetches ratings (supports `type=as_driver` and `type=as_passenger`). |
 | `GET` | `/api/rides/[id]/messages` | Yes | Participant | Fetches discussion messages for a ride. |
 | `POST` | `/api/rides/[id]/messages` | Yes | Participant | Posts a message to the ride discussion board. |
-| `POST` | `/api/verifications/upload` | Yes | User | Uploads student/driver verification document with binary validation. |
+| `POST` | `/api/verifications/upload` | Yes | User | Uploads commuter/driver verification document with binary validation. |
 | `GET` | `/api/verifications/[id]/document` | Yes | Owner / Admin | Securely streams uploaded verification document preview. |
 | `GET` | `/api/admin/stats` | Yes | Admin | Returns system-wide KPI metrics and platform counters. |
 | `GET` | `/api/admin/users` | Yes | Admin | Lists platform users with search and role/status filtering. |
@@ -479,12 +479,12 @@ SMS_PROVIDER_FROM="+1234567890"
   - User suspension & activation controls (`PATCH /api/admin/users/[id]`).
   - Ride lifecycle and booking oversight.
   - Incident report resolution panel (`PATCH /api/admin/reports/[id]`).
-- **Student & Driver Document Verification**:
+- **Commuter & Driver Document Verification**:
   - User-facing verification portal (`/profile/verification`) with role-specific document submissions.
   - Secure upload handler (`POST /api/verifications/upload`) with MIME and binary magic byte validation (JPG, PNG, PDF up to 10MB).
   - Admin inspection interface (`/admin/verification/[id]`) with inline PDF and image preview.
   - Full decision workflow: `APPROVE`, `REJECT`, `REUPLOAD_REQUIRED` with logged reason.
-  - Dynamic verification badges (`✓ Verified Student`, `✓ Verified Driver`) displayed on Search Results, Ride Details, Dashboard, and Profile.
+  - Dynamic verification badges (`✓ Verified Commuter`, `✓ Verified Driver`) displayed on Search Results, Ride Details, Dashboard, and Profile.
 - **Post-Ride Ratings & Reviews System**:
   - Completed ride eligibility constraint (`ride.status === "COMPLETED"`).
   - Passenger rating Driver and Driver rating confirmed Passengers with 1–5 stars and text reviews.
@@ -582,7 +582,7 @@ Create EmergencyAlert record in DB                              └── Rating
 ```
 User visits /profile/verification
          │
-Uploads Student ID or Driver Licence / Vehicle RC
+Uploads Government ID or Driver Licence / Vehicle RC
          │
 POST /api/verifications/upload
 (Validates MIME type, file size <= 10MB, and binary magic bytes)
@@ -647,7 +647,7 @@ Application runs at `http://localhost:3000`.
 ## 29. Recent Major Updates
 
 - **Admin Panel & Moderation Center (`/admin`)**: Built complete administrative control panel with 9 sub-modules (`Dashboard`, `Users`, `Drivers`, `Passengers`, `Verification`, `Rides`, `Bookings`, `Reports`, `Analytics`), role-based layout security, and `npm run db:seed` provisioning.
-- **Driver & Student Identity Verification System**: Implemented end-to-end verification portal (`/profile/verification`), secure file upload handler (`POST /api/verifications/upload`) with binary magic byte validation, guarded document streaming, admin review center (`/admin/verification/[id]`), and dynamic trust badges (`✓ Verified Student`, `✓ Verified Driver`) across search results and dashboards.
+- **Driver & Commuter Identity Verification System**: Implemented end-to-end verification portal (`/profile/verification`), secure file upload handler (`POST /api/verifications/upload`) with binary magic byte validation, guarded document streaming, admin review center (`/admin/verification/[id]`), and dynamic trust badges (`✓ Verified Commuter`, `✓ Verified Driver`) across search results and dashboards.
 - **Emergency SOS Multi-Channel Alerting (Email + SMS)**: Added `sendEmergencySms()` integration alongside Nodemailer SMTP emergency email delivery, implemented local dev mock email fallback for resilient offline testing, and connected active alerts to the admin dashboard.
 - **Post-Ride Ratings & Reviews System**: Built full post-ride rating mechanism unlocked on `COMPLETED` rides, with directional reviews (Driver → Passenger, Passenger → Driver), duplicate prevention constraint, and dashboard prompts.
 - **Automatic Driver Ride Request Sync**: Implemented `DriverRequestSync.tsx` with lightweight 4-second polling to update driver dashboard requests without page reloads.

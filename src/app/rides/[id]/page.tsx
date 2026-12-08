@@ -319,7 +319,7 @@ export default async function RideDetails({
                     )}
                     {ride.driver.studentVerificationStatus === "APPROVED" && (
                       <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-700 text-[10px]">
-                        ✓ Verified Student
+                        ✓ Verified Commuter
                       </Badge>
                     )}
                   </div>

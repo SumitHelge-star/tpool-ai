@@ -29,7 +29,7 @@ async function testBookingWorkflow() {
   console.log(`Using Passenger: ${passenger.id} (${passenger.name})`);
 
   // 2. Create or find a test booking with detour pickup and drop
-  // Talegaon route: start is IIIT Pune Road, end is Talegaon Railway Station
+  // Talegaon route: start is Bhegade Vasti Road, end is Talegaon Railway Station
   // Pickup near highway (18.7300, 73.6800), Drop near station road (18.7330, 73.6850)
   let booking = await prisma.booking.findFirst({
     where: { rideId: ride.id, userId: passenger.id },

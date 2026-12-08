@@ -862,7 +862,7 @@ async function executeRecalculateRideRouteAndFares(rideId: string) {
     });
   }
 
-  // Ensure Talegaon Station is present as a corridor waypoint when traveling between Zudio and IIIT Pune
+  // Ensure Talegaon Station is present as a corridor waypoint when traveling between Zudio and Talegaon MIDC Phase 2
   const hasStationInStops = stops.some(
     (s) => haversineDistance(s.lat, s.lon, TALEGAON_STATION_COORDS.lat, TALEGAON_STATION_COORDS.lon) < 0.4
   );

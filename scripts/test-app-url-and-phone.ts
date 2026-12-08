@@ -121,8 +121,8 @@ async function runTests() {
     (process.env as any).NODE_ENV = "development";
     process.env.APP_URL = "http://localhost:3000";
 
-    const driverEmail = "driver_phone_test@iiitp.ac.in";
-    const passengerEmail = "passenger_phone_test@iiitp.ac.in";
+    const driverEmail = "driver_phone_test@example.com";
+    const passengerEmail = "passenger_phone_test@example.com";
 
     // Create or update driver
     const driver = await prisma.user.upsert({
@@ -200,7 +200,7 @@ async function runTests() {
     const testRide = await prisma.ride.create({
       data: {
         driverId: driver.id,
-        origin: "IIIT Pune Campus",
+        origin: "Talegaon MIDC Phase 2",
         destination: "Talegaon Dabhade",
         departure: new Date(Date.now() + 3600 * 1000 * 2),
         seats: 3,

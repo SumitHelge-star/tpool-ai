@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { formatDocumentTypeLabel } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -37,25 +38,25 @@ export default async function AdminPassengerDetailPage({ params }: { params: { i
             <p className="text-muted-foreground mt-1">{passenger.email}</p>
           </div>
           <Badge variant={passenger.studentVerificationStatus === "APPROVED" ? "default" : "outline"} className="text-sm py-1 px-3">
-            {passenger.studentVerificationStatus === "APPROVED" ? "Verified Student" : passenger.studentVerificationStatus}
+            {passenger.studentVerificationStatus === "APPROVED" ? "Verified Commuter" : passenger.studentVerificationStatus}
           </Badge>
         </div>
       </div>
 
-      {/* Student Verifications */}
+      {/* Commuter Identity Verifications */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Student ID Verification Submissions</CardTitle>
+          <CardTitle className="text-base">Identity Document Verification Submissions</CardTitle>
         </CardHeader>
         <CardContent>
           {passenger.verifications.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No Student ID uploaded yet.</p>
+            <p className="text-sm text-muted-foreground">No identity document uploaded yet.</p>
           ) : (
             <div className="space-y-3">
               {passenger.verifications.map((v) => (
                 <div key={v.id} className="flex justify-between items-center p-3 border rounded-lg text-sm">
                   <div>
-                    <span className="font-semibold block">{v.documentType.replace("_", " ")}</span>
+                    <span className="font-semibold block">{formatDocumentTypeLabel(v.documentType)}</span>
                     <span className="text-xs text-muted-foreground">Submitted: {new Date(v.submittedAt).toLocaleDateString()}</span>
                   </div>
                   <div className="flex items-center gap-3">

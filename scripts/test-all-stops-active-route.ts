@@ -45,12 +45,12 @@ async function runAllStopsTestSuite() {
     }
   }
 
-  // --- Real route corridor: IIIT Pune to Talegaon Railway Station ---
+  // --- Real route corridor: Talegaon MIDC to Talegaon Railway Station ---
   // Baseline Polyline:
-  // IIIT Pune Campus (18.7460, 73.6660) -> Talegaon Dabhade / Chhatrapati Chowk (18.7380, 73.6750)
+  // Talegaon MIDC Phase 2 (18.7460, 73.6660) -> Talegaon Dabhade / Chhatrapati Chowk (18.7380, 73.6750)
   // -> Maruti Mandir / Station Road (18.7330, 73.6820) -> Talegaon Railway Station (18.7290, 73.6890)
   const routePoints: [number, number][] = [
-    [18.7460, 73.6660], // Start: IIIT Pune Campus
+    [18.7460, 73.6660], // Start: Talegaon MIDC Phase 2
     [18.7420, 73.6700], // intermediate road segment
     [18.7380, 73.6750], // Chhatrapati Chowk
     [18.7350, 73.6790], // intermediate road segment
@@ -59,7 +59,7 @@ async function runAllStopsTestSuite() {
     [18.7290, 73.6890], // End: Talegaon Railway Station
   ];
 
-  const driverOrigin = { lat: 18.7460, lon: 73.6660, name: "IIIT Pune Campus" };
+  const driverOrigin = { lat: 18.7460, lon: 73.6660, name: "Talegaon MIDC Phase 2" };
   const driverDestination = { lat: 18.7290, lon: 73.6890, name: "Talegaon Railway Station" };
 
   const chhatrapatiChowk = { lat: 18.7380, lon: 73.6750, name: "Chhatrapati Chowk" };
@@ -70,7 +70,7 @@ async function runAllStopsTestSuite() {
   // -------------------------------------------------------------
   console.log("\n--- [TEST SUITE 1] Pickup and Drop-off Combinations Along Route ---");
 
-  // 1.1 Origin to Intermediate (IIIT Pune -> Chhatrapati Chowk)
+  // 1.1 Origin to Intermediate (Talegaon MIDC -> Chhatrapati Chowk)
   const comb1 = await checkPassengerEligibility({
     passengerOrigin: driverOrigin.name,
     passengerDestination: chhatrapatiChowk.name,
@@ -81,7 +81,7 @@ async function runAllStopsTestSuite() {
     existingRouteGeometry: routePoints,
     rideType: "Cab Pool",
   });
-  assert(comb1.eligible === true, "Origin to Intermediate stop (IIIT Pune -> Chhatrapati Chowk) is eligible");
+  assert(comb1.eligible === true, "Origin to Intermediate stop (Talegaon MIDC -> Chhatrapati Chowk) is eligible");
   assert(
     comb1.segmentDistanceMeters! > 0 && comb1.segmentDistanceMeters! < 2500,
     `Partial segment distance (${(comb1.segmentDistanceMeters!).toFixed(0)}m) is strictly shorter than full route`
@@ -118,7 +118,7 @@ async function runAllStopsTestSuite() {
   });
   assert(comb3.eligible === true, "Intermediate to Destination (Chhatrapati Chowk -> Talegaon Station) is eligible");
 
-  // 1.4 Full Journey: Origin to Destination (IIIT Pune -> Talegaon Railway Station)
+  // 1.4 Full Journey: Origin to Destination (Talegaon MIDC -> Talegaon Railway Station)
   const comb4 = await checkPassengerEligibility({
     passengerOrigin: driverOrigin.name,
     passengerDestination: driverDestination.name,
@@ -140,7 +140,7 @@ async function runAllStopsTestSuite() {
   // -------------------------------------------------------------
   console.log("\n--- [TEST SUITE 2] Route Direction Enforcement & Anti-Reverse Audit ---");
 
-  // 2.1 Complete Reverse: Destination to Origin (Talegaon Railway Station -> IIIT Pune)
+  // 2.1 Complete Reverse: Destination to Origin (Talegaon Railway Station -> Talegaon MIDC)
   const rev1 = await checkPassengerEligibility({
     passengerOrigin: driverDestination.name,
     passengerDestination: driverOrigin.name,
@@ -150,7 +150,7 @@ async function runAllStopsTestSuite() {
     driverDestCoords: driverDestination,
     existingRouteGeometry: routePoints,
   });
-  assert(rev1.eligible === false, "Reverse journey (Talegaon Station -> IIIT Pune) is strictly rejected");
+  assert(rev1.eligible === false, "Reverse journey (Talegaon Station -> Talegaon MIDC) is strictly rejected");
   assert(
     rev1.reason?.includes("direction") ?? false,
     `Rejection message states direction mismatch: "${rev1.reason}"`
@@ -273,7 +273,7 @@ async function runAllStopsTestSuite() {
     },
   });
 
-  // Passenger A tries to book at IIIT Pune (behind the vehicle's current position)
+  // Passenger A tries to book at Talegaon MIDC (behind the vehicle's current position)
   const behindVehicle = await checkPassengerEligibility({
     rideId: activeRide.id,
     passengerOrigin: driverOrigin.name,
@@ -308,7 +308,7 @@ async function runAllStopsTestSuite() {
   // -------------------------------------------------------------
   console.log("\n--- [TEST SUITE 5] Seat Capacity & Seat Liberation on Exit ---");
 
-  // Passenger 1 books the only available seat (IIIT Pune -> Chhatrapati Chowk)
+  // Passenger 1 books the only available seat (Talegaon MIDC -> Chhatrapati Chowk)
   const booking1 = await prisma.booking.create({
     data: {
       userId: p1.id,

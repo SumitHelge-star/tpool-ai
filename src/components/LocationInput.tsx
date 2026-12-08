@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
-import { Loader2, MapPin, Building, GraduationCap, Hospital, ShoppingBag, Train } from "lucide-react";
+import { Loader2, MapPin, Building, Briefcase, Hospital, ShoppingBag, Train } from "lucide-react";
 import { searchLocations, LocationSearchResult } from "@/lib/locationSearch";
 
 export interface LocationSuggestion {
@@ -33,8 +33,8 @@ function getCategoryIcon(category?: string) {
       return <Building className="h-4 w-4 mt-0.5 shrink-0 text-blue-500" />;
     case "transport":
       return <Train className="h-4 w-4 mt-0.5 shrink-0 text-emerald-500" />;
-    case "education":
-      return <GraduationCap className="h-4 w-4 mt-0.5 shrink-0 text-purple-500" />;
+    case "workplace":
+      return <Briefcase className="h-4 w-4 mt-0.5 shrink-0 text-purple-500" />;
     default:
       return <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />;
   }

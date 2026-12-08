@@ -309,7 +309,7 @@ async function runTestSuite() {
   const testRide = await prisma.ride.create({
     data: {
       driverId: driverUser.id,
-      origin: "IIIT Pune Road, Pune",
+      origin: "Bhegade Vasti Road, Talegaon",
       destination: "Talegaon Railway Station, Pune",
       originLat: 18.7300,
       originLon: 73.6800,

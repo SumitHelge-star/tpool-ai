@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { VerificationReviewForm } from "./VerificationReviewForm";
+import { formatDocumentTypeLabel } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default async function AdminVerificationDetailPage({ params }: { params: 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">
-              {verification.documentType.replace('_', ' ')} Review
+              {formatDocumentTypeLabel(verification.documentType)} Review
             </h1>
             <p className="text-muted-foreground mt-1">Submitted by {verification.user.name} ({verification.user.email})</p>
           </div>
@@ -76,7 +77,7 @@ export default async function AdminVerificationDetailPage({ params }: { params: 
 
             <div className="pt-2 border-t">
               <span className="text-xs text-muted-foreground block">Document Type</span>
-              <span className="font-semibold">{verification.documentType.replace('_', ' ')}</span>
+              <span className="font-semibold">{formatDocumentTypeLabel(verification.documentType)}</span>
             </div>
 
             <div>

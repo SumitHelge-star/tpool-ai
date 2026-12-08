@@ -92,7 +92,7 @@ export default async function Profile() {
               <span className="font-semibold text-sm text-muted-foreground block">Account Role</span>
               <div className="flex items-center gap-2 mt-1">
                 <Badge variant={user.role === "ADMIN" ? "default" : "outline"}>
-                  {user.role === "ADMIN" ? "ADMIN" : user.userType === "DRIVER" ? "DRIVER" : user.userType === "PASSENGER" ? "PASSENGER / STUDENT" : "DRIVER & PASSENGER"}
+                  {user.role === "ADMIN" ? "ADMIN" : user.userType === "DRIVER" ? "DRIVER" : user.userType === "PASSENGER" ? "PASSENGER / COMMUTER" : "DRIVER & PASSENGER"}
                 </Badge>
               </div>
             </div>
@@ -127,9 +127,9 @@ export default async function Profile() {
             <div className="flex flex-wrap gap-2">
               {isPassengerRole && (
                 user.studentVerificationStatus === "APPROVED" ? (
-                  <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-700">✓ Verified Student</Badge>
+                  <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-700">✓ Verified Commuter</Badge>
                 ) : (
-                  <Badge variant="outline">Student ID: {user.studentVerificationStatus}</Badge>
+                  <Badge variant="outline">Identity ID: {user.studentVerificationStatus}</Badge>
                 )
               )}
               {isDriverRole && (

@@ -177,14 +177,14 @@ export default function PaymentCheckout({
         key: keyId,
         amount: order.amountSubunits,
         currency: order.currency || "INR",
-        name: "TPool Campus Transit",
+        name: "TPool Community Transit",
         description: `Ride Payment #${bookingId.slice(-6)} (Fare: ₹${order.amount.toFixed(2)})`,
         order_id: order.providerOrderId,
         prefill: {
           name: userName || undefined,
           email: userEmail || undefined,
           contact: userPhone || undefined,
-          method: "upi", // Prioritizes UPI & QR tab for Indian campus transit
+          method: "upi", // Prioritizes UPI & QR tab for Indian commuter transit
         },
         method: {
           upi: true,

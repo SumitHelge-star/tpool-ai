@@ -174,7 +174,7 @@ export default async function SearchResults({
                         <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-600 text-white">✓ Driver</span>
                       )}
                       {ride.driver.studentVerificationStatus === "APPROVED" && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-600 text-white">✓ Student</span>
+                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-600 text-white">✓ Commuter</span>
                       )}
                     </p>
                     <p><span className="font-medium text-foreground">{ride.seats} seats available</span></p>

@@ -122,8 +122,8 @@ async function runLocationTests() {
     { query: "harne", expected: "Harneshwar" },
     { query: "dream home", expected: "Real Dream Home" },
     { query: "station", expected: "Station" },
-    { query: "iiit", expected: "IIIT Pune" },
-    { query: "dy patil", expected: "D.Y. Patil" },
+    { query: "midc", expected: "MIDC" },
+    { query: "ambi", expected: "Ambi" },
   ];
 
   for (const v of variations) {

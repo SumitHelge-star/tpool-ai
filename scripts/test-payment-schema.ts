@@ -55,7 +55,7 @@ async function runPaymentTests() {
   const ride = await prisma.ride.create({
     data: {
       driverId: driver.id,
-      origin: "IIIT Pune Campus",
+      origin: "Talegaon MIDC Phase 2",
       originLat: 18.76518,
       originLon: 73.69698,
       destination: "Talegaon Railway Station",
